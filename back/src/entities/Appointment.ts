@@ -1,18 +1,23 @@
 // TODO: Definir la entidad Appointment con TypeORM
-// Representa un turno: reserva una sala para una mascota durante una ventana de
-// tiempo [scheduledAt, endsAt), de forma exclusiva, aunque la mascota todavía no
-// haya llegado. Al sacar el turno se cobra una seña por adelantado.
+// Representa un turno: ocupa una franja fija (ver Schedule) de una sala, en una
+// fecha, para una mascota. Puede ser reservado de antemano (SCHEDULED) o espontáneo
+// (WALK_IN, asignado automáticamente a la próxima franja libre de hoy).
 // Atributos:
-//   id          — clave primaria generada automáticamente
-//   scheduledAt — Date, no nulo, lo envía el cliente (debe ser una fecha futura)
-//   endsAt      — Date, calculado como scheduledAt + blockMinutes(room.type)
-//                 (no lo envía el cliente)
-//   amountDue   — number, calculado automáticamente como baseFee(room.type):
-//                 la seña, cobrada al crear el turno (no lo envía el cliente).
-//                 No se reintegra si el turno se cancela.
-//   createdAt   — Date, se asigna automáticamente al crear (default: now).
-//                 Se usa en el reporte para sumar las señas cobradas hoy.
-//   status      — enum: CONFIRMED | CANCELLED, default CONFIRMED
+//   id         — clave primaria generada automáticamente
+//   date       — date (día del turno), no nulo
+//   startTime  — string "HH:mm", no nulo. Debe coincidir con el inicio de una franja
+//                válida de la grilla del tipo de sala.
+//   endTime    — string "HH:mm", calculado como startTime + slotMinutes(room.type)
+//                (no lo envía el cliente)
+//   kind       — enum: SCHEDULED | WALK_IN, lo asigna el servidor según el endpoint
+//                usado para crear el turno (no lo envía el cliente)
+//   status     — enum: CONFIRMED | ATTENDED | CANCELLED, default CONFIRMED
+//   attendedAt — Date | null, null hasta que el turno se marca como ATTENDED
+//   amountCharged — number | null, null hasta que el turno se atiende. Al marcarlo
+//                ATTENDED se fija con el price(room.type) vigente en ese momento
+//                (no lo envía el cliente). Un turno CANCELLED nunca se cobra.
+//   notes      — string | null, observaciones de la atención (opcional, al atender)
+//   createdAt  — Date, se asigna automáticamente al crear (default: now)
 // Relaciones:
 //   pet  — ManyToOne → Pet   (el turno es para una mascota)
-//   room — ManyToOne → Room  (el turno reserva una sala)
+//   room — ManyToOne → Room  (el turno ocupa una franja de una sala)

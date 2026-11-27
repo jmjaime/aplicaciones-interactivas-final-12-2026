@@ -5,7 +5,7 @@ export const router = Router();
 
 router.use(healthcheckRouter);
 
-// TODO: importar y montar los routers de rooms, owners, pets, rates, appointments, visits y reports
+// TODO: importar y montar los routers de rooms, owners, pets, schedules, appointments, walk-ins y reports
 // Ejemplo:
-// import { petsRouter } from "./pets";
-// router.use("/pets", petsRouter);
+// import { appointmentsRouter } from "./appointments";
+// router.use("/appointments", appointmentsRouter);

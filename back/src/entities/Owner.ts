@@ -11,5 +11,5 @@
 //   pets — OneToMany → Pet  (un dueño puede tener varias mascotas)
 //
 // Reglas:
-//   Si el dueño está BLOCKED, ninguna de sus mascotas puede iniciar una atención
-//   ni sacar un turno (Appointment).
+//   Si el dueño está BLOCKED, ninguna de sus mascotas puede sacar un turno
+//   (ni reservado ni espontáneo).
