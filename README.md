@@ -56,9 +56,10 @@ El sistema deberá permitir:
         -   3 dueños (al menos uno con status BLOCKED, con una mascota activa)
         -   5 mascotas (mezclando especies; al menos una con status INACTIVE)
         -   5 turnos: uno ATTENDED de ayer, uno WALK_IN ATTENDED de hoy, uno
-            CONFIRMED de hoy en la última franja del día, uno CONFIRMED de mañana y
-            uno CANCELLED de mañana (las fechas son relativas al día en que se
-            ejecuta el seed; los ATTENDED con `amountCharged` cargado)
+            CONFIRMED de hoy en la última franja del día de una sala GENERAL, uno
+            CONFIRMED de mañana y uno CANCELLED de mañana en la misma franja de
+            otra sala (las fechas son relativas al día en que se ejecuta el seed;
+            los ATTENDED con `amountCharged` cargado)
     -   El script debe ser idempotente: si se ejecuta más de una vez, no debe duplicar datos
 
 ### Frontend
